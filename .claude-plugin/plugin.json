@@ -1,0 +1,16 @@
+{
+  "name": "data-rowan-merge-sheets",
+  "displayName": "Merge & Dedupe Sheets by Data Rowan",
+  "version": "1.0.0",
+  "description": "Combine Excel and CSV files into one clean table and remove duplicate rows safely. Shows a preview with the riskiest matches first, lists every removed row with its reason, and never changes your original files.",
+  "author": {
+    "name": "Data Rowan",
+    "url": "https://github.com/datarowan"
+  },
+  "homepage": "https://github.com/datarowan/data-rowan-merge-sheets",
+  "repository": "https://github.com/datarowan/data-rowan-merge-sheets",
+  "supportUrl": "https://github.com/datarowan/data-rowan-merge-sheets/issues",
+  "privacyPolicyUrl": "https://github.com/datarowan/data-rowan-merge-sheets/blob/main/PRIVACY.md",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": ["spreadsheet", "excel", "csv", "merge", "duplicates", "dedupe", "data-cleaning", "contacts"]
+}
