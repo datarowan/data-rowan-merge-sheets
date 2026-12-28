@@ -143,7 +143,16 @@ function types(list = []) {
     return out;
 }
 /** "company + city" means both columns. A column that is itself called "a + b" is found first. */
-const fieldsOf = (text, known) => (known.has(text.trim()) ? [text.trim()] : text.split(/\s\+\s/).map((s) => s.trim()).filter(Boolean));
+/** The column that is meant, also when only capitals differ. An exact name always wins; two possible columns are left as typed. */
+const columnFor = (name, known) => {
+    if (known.has(name)) return name;
+    const same = [...known].filter((c) => c.trim().toLowerCase() === name.toLowerCase());
+    return same.length === 1 ? same[0] : name;
+};
+const fieldsOf = (text, known) => {
+    const whole = columnFor(text.trim(), known);
+    return known.has(whole) ? [whole] : text.split(/\s\+\s/).map((s) => s.trim()).filter(Boolean).map((s) => columnFor(s, known));
+};
 
 /** Stops a run that takes too long. Looking for typing mistakes in very many similar names can take minutes. */
 class Clock {
@@ -158,7 +167,9 @@ class Clock {
 
 export async function merge(files, o = {}) {
     const known = new Set(files.flatMap((f) => f.columns));
-    const [first, ...more] = (o.match ?? []).map((m) => fieldsOf(m, known));
+    const targets = (o.rename ?? []).map((r) => r.slice(r.indexOf('=') + 1).trim()).filter(Boolean);
+    const names = new Set([...known, ...targets]);
+    const [first, ...more] = (o.match ?? []).map((m) => fieldsOf(m, names));
     if ((o.match ?? []).some((m) => !m.trim())) throw usage('--match needs the name of a column.');
     const cfg = parseConfig({
         dedupFields: first, extraRules: more.map((fields) => ({ fields })), matchMode: o.mode, fuzzyThreshold: o.threshold, fieldTypes: types(o.type), keep: o.keep,
